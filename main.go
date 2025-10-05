@@ -1,7 +1,18 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"log"
+	"net/http"
+
+	"github.com/PRASHANTSWAROOP001/todoServer/internal/todo"
+)
 
 func main(){
-	fmt.Println("hello world");
+	mux := http.NewServeMux();
+	todoHandler := todo.NewHandler()
+	mux.Handle("/todos", http.HandlerFunc(todoHandler.HandleTodos))
+
+	fmt.Println("🚀 Server running at http://localhost:8080")
+	log.Fatal(http.ListenAndServe(":8080", mux))
 }
