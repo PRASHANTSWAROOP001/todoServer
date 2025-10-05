@@ -15,3 +15,25 @@ func NewStore() *Store{
 	}
 }
 
+func (s *Store) AddTodo(title string, complete bool)Todo{
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	var t = Todo{
+		ID:s.nextID,
+		Title: title,
+		Complete: complete,
+	}
+
+	s.nextID++
+
+	s.todos = append(s.todos, t)
+	return t
+} 
+
+func (s *Store) All() []Todo{
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	return append([]Todo{}, s.todos...)
+}
